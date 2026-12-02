@@ -4,6 +4,12 @@ SITE = "https://www.cashforphonesinla.com"
 PHONE = "(818) 381-6996"
 TEL = "tel:8183816996"
 EMAIL = "sales@cashforphonesinla.com"
+GOOGLE_URL = "https://share.google/S7azJ2mzqyx8BslBH"
+# Google reviews shown on the home page. RATING / REVIEW_COUNT come from the Google profile.
+RATING = ""          # e.g. "5.0"
+REVIEW_COUNT = ""    # e.g. "12"
+REVIEWS = [          # (name, text, when) copied from Google
+]
 FORM = "https://api.web3forms.com/submit"
 ACCESS_KEY = "68bb60e7-7fbe-4b50-b588-2bf3da87cb55"
 
@@ -128,6 +134,33 @@ def write(path, html):
     open(os.path.join(d, "index.html") if not path.endswith(".html") else os.path.join(ROOT, path.strip("/")), "w").write(html)
 
 # ---------------- HOME ----------------
+def reviews_html():
+    badge = ""
+    if RATING:
+        cnt = f"Based on {REVIEW_COUNT} Google reviews" if REVIEW_COUNT else "Google reviews"
+        badge = f'''<div class="rbadges"><a class="badge" href="{GOOGLE_URL}" target="_blank" rel="noopener" style="text-decoration:none">{G_SVG}<div><b>{RATING}</b> <span class="st">★★★★★</span><span class="sm">{cnt}</span></div></a></div>'''
+    cards = ""
+    if REVIEWS:
+        cards = '<div class="reviews">' + "".join(
+            f'''<div class="review"><span class="st">★★★★★</span><q>{t}</q><div><b>{n}</b><small>Google review{(" · " + w) if w else ""}</small></div></div>'''
+            for n, t, w in REVIEWS) + "</div>"
+    cta = f'''<div class="reviewcta"{' style="margin-top:1.4rem"' if REVIEWS else ""}>
+      <div><div class="st" aria-hidden="true">★★★★★</div><h3 style="margin-top:.3rem">Sold your phone with us?</h3><p>We'd love to hear how it went. Your review helps other people in LA sell their phones safely.</p></div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn btn-red" href="{GOOGLE_URL}" target="_blank" rel="noopener">Leave a Google Review</a><a class="btn btn-navy" href="{GOOGLE_URL}" target="_blank" rel="noopener">See All Reviews</a></div>
+    </div>'''
+    return f'''<section class="sec soft" id="reviews">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="kicker">Customer reviews</p>
+      <h2>What Los Angeles Sellers Say About Us</h2>
+    </div>
+    {badge}
+    {cards}
+    {cta}
+  </div>
+</section>'''
+
+
 G_SVG = '<svg class="logo-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3A12 12 0 1 1 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7A20 20 0 1 0 44 24c0-1.2-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8A12 12 0 0 1 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7A20 20 0 0 0 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0 1 12.7 28l-6.5 5A20 20 0 0 0 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.4-.4-3.5z"/></svg>'
 
 def phone_art(bg, screen, extra):
@@ -250,18 +283,7 @@ home = head("Sell Your Phone for Cash in Los Angeles | Cash for Phones in LA",
   </div>
 </section>
 
-<section class="sec soft" id="reviews">
-  <div class="wrap">
-    <div class="sechead">
-      <p class="kicker">Customer reviews</p>
-      <h2>What Los Angeles Sellers Say About Us</h2>
-    </div>
-    <div class="reviewcta">
-      <div><div class="st" aria-hidden="true">★★★★★</div><h3 style="margin-top:.3rem">Sold your phone with us?</h3><p>We'd love to hear how it went. Your review helps other people in LA sell their phones safely.</p></div>
-      <a class="btn btn-red" href="/contact/">Leave a Review</a>
-    </div>
-  </div>
-</section>
+{reviews_html()}
 
 <section class="sec" id="how">
   <div class="wrap">
