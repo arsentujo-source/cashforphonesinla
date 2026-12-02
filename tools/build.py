@@ -25,7 +25,7 @@ LD = {
   "address": {"@type": "PostalAddress", "addressLocality": "Los Angeles", "addressRegion": "CA", "addressCountry": "US"},
   "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
     "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-    "opens": "12:00", "closes": "23:59"}],
+    "opens": "08:00", "closes": "20:00"}],
 }
 
 CUR = ' aria-current="page"'
@@ -62,7 +62,7 @@ def header(active):
         f'<a href="{h}"{CUR if h == active else ""}>{t}</a>' for h, t in NAV)
     return f'''<div class="topbar">
   <div class="wrap">
-    <span><span class="dot"></span><b>Open today 12pm – 12am</b> · Offers within 24 hours</span>
+    <span><span class="dot"></span><b>Open today 8am – 8pm</b> · Offers within 24 hours</span>
     <span class="right">Meetups in Los Angeles · Free mail-in · <a href="mailto:{EMAIL}">{EMAIL}</a></span>
   </div>
 </div>
@@ -82,7 +82,7 @@ def header(active):
 
 FINAL = f'''<section class="final">
   <div class="wrap">
-    <div><h2>Got a Phone to Sell? We're Buying Today.</h2><p>Open 12pm – 12am daily. Offers within 24 hours.</p></div>
+    <div><h2>Got a Phone to Sell? We're Buying Today.</h2><p>Open 8am – 8pm daily. Offers within 24 hours.</p></div>
     <a class="btn" href="{TEL}">Call {PHONE}</a>
   </div>
 </section>
@@ -92,7 +92,7 @@ FOOTER = f'''<footer>
   <div class="wrap">
     <div><h4>Cash for Phones in LA</h4><p>Fast, fair cash for used phones in Los Angeles. Safe public meetups in LA, or mail your phone in.</p></div>
     <div><h4>Quick links</h4><ul><li><a href="/">Home</a></li><li><a href="/submit/">Submit Device</a></li><li><a href="/imei-instructions/">IMEI Instructions</a></li><li><a href="/contact/">Contact</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>12pm – 12am daily</li><li>Serving all of LA County</li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>8am – 8pm daily</li><li>Meetups in LA · Free mail-in</li></ul></div>
     <div class="copy"><span>© <span id="yr">2026</span> Cash for Phones in LA. All rights reserved.</span><span><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></span></div>
   </div>
 </footer>
@@ -117,7 +117,7 @@ def offer_form(title_tag="h3", title="Get Your Free Cash Offer"):
       <div class="grid2">
         <div class="field"><label for="f-name">Name <span class="req">*</span></label><input id="f-name" name="Name" autocomplete="name" placeholder="Maya Chen" required></div>
         <div class="field"><label for="f-phone">Phone number <span class="req">*</span></label><input id="f-phone" name="Phone" type="tel" autocomplete="tel" placeholder="(323) 555-0147" required></div>
-        <div class="field"><label for="f-model">iPhone model <span class="req">*</span></label><select id="f-model" name="Model" required><option value="" disabled selected>Select your iPhone</option><option>iPhone 17 Pro Max</option><option>iPhone 17 Pro</option><option>iPhone Air</option><option>iPhone 17</option><option>iPhone 16 Pro Max</option><option>iPhone 16 Pro</option><option>iPhone 16 Plus</option><option>iPhone 16</option><option>iPhone 16e</option><option>iPhone 15 Pro Max</option><option>iPhone 15 Pro</option><option>iPhone 15 Plus</option><option>iPhone 15</option><option>iPhone 14 Pro Max</option><option>iPhone 14 Pro</option><option>iPhone 14 Plus</option><option>iPhone 14</option><option>Newer model / not listed</option></select></div>
+        <div class="field"><label for="f-model">iPhone model <span class="req">*</span></label><select id="f-model" name="Model" required><option value="" disabled selected>Select your iPhone</option><option>iPhone Duo</option><option>iPhone 18 Pro Max</option><option>iPhone 18 Pro</option><option>iPhone 17 Pro Max</option><option>iPhone 17 Pro</option><option>iPhone Air</option><option>iPhone 17</option><option>iPhone 16 Pro Max</option><option>iPhone 16 Pro</option><option>iPhone 16 Plus</option><option>iPhone 16</option><option>iPhone 16e</option><option>iPhone 15 Pro Max</option><option>iPhone 15 Pro</option><option>iPhone 15 Plus</option><option>iPhone 15</option><option>iPhone 14 Pro Max</option><option>iPhone 14 Pro</option><option>iPhone 14 Plus</option><option>iPhone 14</option><option>Newer model / not listed</option></select></div>
         <div class="field"><label for="f-storage">Storage</label><select id="f-storage" name="Storage"><option>Not sure</option><option>128GB</option><option>256GB</option><option>512GB</option><option>1TB</option><option>2TB</option></select></div>
         <div class="field"><label for="f-cond">Condition</label><select id="f-cond" name="Condition"><option>Like new</option><option selected>Good, light wear</option><option>Cracked screen or back</option><option>Broken / won't turn on</option></select></div>
         <div class="field"><label for="f-city">City or ZIP</label><input id="f-city" name="City or ZIP" placeholder="e.g. Van Nuys or 91405"></div>
@@ -177,16 +177,17 @@ FAQ = [
   ("Where do we meet?", "At our safe, public meetup spot in Los Angeles. We'll share the exact location when we schedule your meetup."),
   ("Can I mail my phone in?", "Yes. Accept your offer and we send you a free prepaid shipping label. Once your phone arrives and checks out, we pay you."),
   ("How do I get paid?", "At a meetup, you get paid on the spot. For mail-in, we pay by Zelle, PayPal, Cash App or check."),
-  ("Which phones do you buy?", "iPhone 14 and newer, including Plus, Pro, Pro Max, iPhone 16e and iPhone Air. We don't buy iPhone 13 or older, or Android phones."),
+  ("Which phones do you buy?", "iPhone 14 and newer, including Plus, Pro, Pro Max, iPhone 16e, iPhone Air, iPhone 18 Pro, iPhone 18 Pro Max and iPhone Duo. We don't buy iPhone 13 or older, or Android phones."),
   ("How do I find my IMEI number?", "Dial *#06# on the phone. You can also go to Settings › General › About and scroll down to IMEI."),
+  ("Do you buy carrier-locked or financed iPhones?", "Yes. We buy iPhones that are carrier-locked or still being paid off. Just tell us when you submit your phone."),
   ("Do I have to accept the offer?", "No. Offers are free and there's no obligation."),
-  ("What are your hours?", "12pm to 12am, every day of the week."),
+  ("What are your hours?", "8am to 8pm, every day of the week."),
 ]
 faq_html = "\n      ".join(f'<details{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(FAQ))
 FAQ_LD = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}
 
 home = head("Sell Your iPhone for Cash in Los Angeles | Cash for Phones in LA",
-            "Sell your iPhone 14, 15, 16 or 17 for cash in Los Angeles. Free offer within 24 hours. Safe public meetup in LA or mail-in. Call (818) 381-6996.",
+            "Sell your iPhone 14 through iPhone 18 Pro Max or iPhone Duo for cash in Los Angeles. Free offer within 24 hours. Safe public meetup in LA or mail-in. Call (818) 381-6996.",
             "/", f'<script type="application/ld+json">{json.dumps(LD)}</script>\n<script type="application/ld+json">{json.dumps(FAQ_LD)}</script>\n') + header("/") + f'''
 <main id="top">
 <section class="hero">
@@ -194,7 +195,7 @@ home = head("Sell Your iPhone for Cash in Los Angeles | Cash for Phones in LA",
     <div>
       <span class="pill">💵 Cash for iPhones · Los Angeles, CA · Meet in person or mail it in</span>
       <h1>Sell Your iPhone for Cash in <em>Los Angeles, CA</em></h1>
-      <p class="lede">We buy iPhone 14 and newer across LA. Send us your iPhone's details, get a fair cash offer within 24 hours, and get paid at a safe public meetup in LA, or mail your phone in.</p>
+      <p class="lede">We buy iPhone 14 through iPhone 18 Pro Max and iPhone Duo across LA. Send us your iPhone's details, get a fair cash offer within 24 hours, and get paid at a safe public meetup in LA, or mail your phone in.</p>
       <div class="ctas">
         <a class="btn btn-red" href="{TEL}">{PHONE_SVG}Call Now: {PHONE}</a>
         <a class="btn btn-ghost" href="/submit/">Get a Free Offer</a>
@@ -207,7 +208,7 @@ home = head("Sell Your iPhone for Cash in Los Angeles | Cash for Phones in LA",
     </div>
     <div class="card-est">
       <h2 style="font-size:1.25rem;color:var(--navy)">Want to sell your iPhone today?</h2>
-      <p class="sub">Talk to a real person. Call or text us any day, 12pm to 12am.</p>
+      <p class="sub">Talk to a real person. Call or text us any day, 8am to 8pm.</p>
       <p style="font-size:1.9rem;font-weight:800;color:var(--navy);margin-top:1rem;font-variant-numeric:tabular-nums">{PHONE}</p>
       <a class="btn btn-red" href="{TEL}">{PHONE_SVG}Call Now</a>
       <a class="btn btn-navy" href="/submit/" style="margin-top:.6rem">Get a Free Offer Online</a>
@@ -216,7 +217,7 @@ home = head("Sell Your iPhone for Cash in Los Angeles | Cash for Phones in LA",
         <li>Safe public meetup in LA</li>
         <li>Free mail-in shipping label</li>
         <li>Paid on the spot at meetups</li>
-        <li>iPhone 14 and newer</li>
+        <li>iPhone 14 and newer, locked or financed OK</li>
       </ul>
     </div>
   </div>
@@ -226,7 +227,7 @@ home = head("Sell Your iPhone for Cash in Los Angeles | Cash for Phones in LA",
   <div class="wrap">
     <div class="stat"><b>24h</b><span>Offer turnaround</span></div>
     <div class="stat"><b>Free</b><span>Mail-in shipping</span></div>
-    <div class="stat"><b>12–12</b><span>Open every day</span></div>
+    <div class="stat"><b>8–8</b><span>Open every day</span></div>
     <div class="stat"><b>7 days</b><span>A week</span></div>
   </div>
 </div>
@@ -236,18 +237,20 @@ home = head("Sell Your iPhone for Cash in Los Angeles | Cash for Phones in LA",
     <div class="sechead center" style="text-align:center">
       <p class="kicker">What we buy</p>
       <h2>iPhones We Buy in Los Angeles, CA</h2>
-      <p>We buy iPhone 14 and newer. Fair cash offers based on current market value and condition.</p>
+      <p>We buy iPhone 14 and newer, including iPhone 18 Pro and iPhone Duo. Locked and financed phones are OK.</p>
     </div>
-    <div class="cards">
+    <div class="cards cards4">
+      <article class="svc">{phone_art("#e8f3ec","#cfe6d7",'<rect x="40" y="9" width="20" height="4" rx="2" fill="#17171c"/>')}
+        <div class="body"><h3>iPhone 18 Pro &amp; iPhone Duo</h3><p>iPhone 18 Pro, 18 Pro Max and the foldable iPhone Duo. Top offers for the newest models.</p><a class="more" href="/submit/">Get my offer →</a></div></article>
       <article class="svc">{phone_art("#eef3f0","#dcebe1",'<rect x="42" y="9" width="16" height="4" rx="2" fill="#17171c"/>')}
-        <div class="body"><h3>iPhone 17 Series &amp; iPhone Air</h3><p>iPhone 17, 17 Pro, 17 Pro Max and iPhone Air. Top offers for the newest models.</p><a class="more" href="/submit/">Get my offer →</a></div></article>
+        <div class="body"><h3>iPhone 17 Series &amp; iPhone Air</h3><p>iPhone 17, 17 Pro, 17 Pro Max and iPhone Air.</p><a class="more" href="/submit/">Get my offer →</a></div></article>
       <article class="svc">{phone_art("#e8f3ec","#cfe6d7",'<circle cx="50" cy="15" r="2" fill="#17171c"/>')}
         <div class="body"><h3>iPhone 16 &amp; 15 Series</h3><p>iPhone 16, 16 Plus, 16 Pro, 16 Pro Max, 16e and the full iPhone 15 lineup.</p><a class="more" href="/submit/">Get my offer →</a></div></article>
       <article class="svc">{phone_art("#f1f2f4","#dfe1e6",'<rect x="34" y="20" width="32" height="8" rx="4" fill="#17171c" opacity=".7"/>')}
         <div class="body"><h3>iPhone 14 Series</h3><p>iPhone 14, 14 Plus, 14 Pro and 14 Pro Max. Fair cash offers based on condition.</p><a class="more" href="/submit/">Get my offer →</a></div></article>
     </div>
     <div class="chipsrow">
-      <span class="chip">iPhone 17 Pro Max</span><span class="chip">iPhone 17 Pro</span><span class="chip">iPhone Air</span><span class="chip">iPhone 17</span><span class="chip">iPhone 16 Pro Max</span><span class="chip">iPhone 16</span><span class="chip">iPhone 16e</span><span class="chip">iPhone 15 Pro Max</span><span class="chip">iPhone 15</span><span class="chip">iPhone 14 Pro Max</span><span class="chip">iPhone 14</span>
+      <span class="chip">iPhone Duo</span><span class="chip">iPhone 18 Pro Max</span><span class="chip">iPhone 18 Pro</span><span class="chip">iPhone 17 Pro Max</span><span class="chip">iPhone 17 Pro</span><span class="chip">iPhone Air</span><span class="chip">iPhone 17</span><span class="chip">iPhone 16 Pro Max</span><span class="chip">iPhone 16</span><span class="chip">iPhone 16e</span><span class="chip">iPhone 15 Pro Max</span><span class="chip">iPhone 15</span><span class="chip">iPhone 14 Pro Max</span><span class="chip">iPhone 14</span>
     </div>
   </div>
 </section>
@@ -286,7 +289,7 @@ home = head("Sell Your iPhone for Cash in Los Angeles | Cash for Phones in LA",
         <div class="point"><span class="n">01</span><div><h3>Fair market prices</h3><p>Offers based on current resale value and your phone's real condition.</p></div></div>
         <div class="point"><span class="n">02</span><div><h3>Fast offers</h3><p>Every submission gets an offer within 24 hours.</p></div></div>
         <div class="point"><span class="n">03</span><div><h3>Safe transactions</h3><p>All meetups happen at a secure public location in LA, or you can mail your phone in.</p></div></div>
-        <div class="point"><span class="n">04</span><div><h3>Open late, every day</h3><p>12pm to 12am, seven days a week.</p></div></div>
+        <div class="point"><span class="n">04</span><div><h3>Open every day</h3><p>8am to 8pm, seven days a week.</p></div></div>
       </div>
       <a class="btn btn-navy" href="{TEL}" style="margin-top:1.8rem">Call {PHONE}</a>
     </div>
@@ -323,7 +326,7 @@ home = head("Sell Your iPhone for Cash in Los Angeles | Cash for Phones in LA",
         <span class="waytag">In person</span>
         <h3>Meet us in Los Angeles</h3>
         <p>Meet at our safe, public meetup spot in LA. We check your phone in front of you and pay you on the spot.</p>
-        <ul class="checks"><li>Safe public location</li><li>Paid on the spot</li><li>Open 12pm – 12am daily</li></ul>
+        <ul class="checks"><li>Safe public location</li><li>Paid on the spot</li><li>Open 8am – 8pm daily</li></ul>
         <a class="btn btn-navy" href="{TEL}">Schedule a Meetup</a>
       </div>
       <div class="way">
@@ -374,7 +377,7 @@ submit = head("Submit Your Phone for a Free Cash Offer | Cash for Phones in LA",
       <a class="btn btn-red" href="{TEL}">{PHONE_SVG}Call {PHONE}</a>
       <div class="info">
         <div><small>Email</small><b><a href="mailto:{EMAIL}">{EMAIL}</a></b></div>
-        <div><small>Hours</small><b>12pm – 12am daily</b></div>
+        <div><small>Hours</small><b>8am – 8pm daily</b></div>
         <div><small>Need your IMEI?</small><span>Dial *#06# or see our <a href="/imei-instructions/" style="color:var(--white)">IMEI instructions</a>.</span></div>
       </div>
     </aside>
@@ -421,7 +424,7 @@ write("/imei-instructions/", imei)
 
 # ---------------- CONTACT ----------------
 contact = head("Contact Us | Cash for Phones in LA",
-               "Questions about selling your phone in Los Angeles? Call or text (818) 381-6996, email us, or send a message. Open 12pm to 12am daily.",
+               "Questions about selling your phone in Los Angeles? Call or text (818) 381-6996, email us, or send a message. Open 8am to 8pm daily.",
                "/contact/") + header("/contact/") + f'''
 <main>
 <section class="pagehero"><div class="wrap">
@@ -449,7 +452,7 @@ contact = head("Contact Us | Cash for Phones in LA",
         <div><small>Phone</small><b><a href="{TEL}">{PHONE}</a></b><span>Call or text for immediate help</span></div>
         <div><small>Email</small><b><a href="mailto:{EMAIL}">{EMAIL}</a></b><span>We respond within 24 hours</span></div>
         <div><small>Location</small><b>Los Angeles, CA</b><span>Serving all of LA County</span></div>
-        <div><small>Business hours</small><b>Every day</b><span>12:00 PM – 12:00 AM</span></div>
+        <div><small>Business hours</small><b>Every day</b><span>8:00 AM – 8:00 PM</span></div>
       </div>
       <a class="btn btn-red" href="{TEL}">{PHONE_SVG}Call Now</a>
     </aside>

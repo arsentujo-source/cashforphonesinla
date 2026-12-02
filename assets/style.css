@@ -256,3 +256,8 @@ code,.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:va
 .mailsteps{margin:0;padding-left:1.2rem;display:grid;gap:.55rem;color:var(--muted)}
 .mailsteps b{color:var(--ink)}
 @media (max-width:860px){.ways{grid-template-columns:1fr}}
+.cards.cards4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1100px){.cards.cards4{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.cards.cards4{grid-template-columns:1fr}}
+.svc .body{display:flex;flex-direction:column}
+.svc .more{margin-top:auto;padding-top:.4rem}
