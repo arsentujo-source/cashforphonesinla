@@ -20,7 +20,7 @@ LD = {
   "@context": "https://schema.org", "@type": "LocalBusiness",
   "name": "Cash for Phones in LA", "url": SITE + "/",
   "telephone": "+1-818-381-6996", "email": EMAIL,
-  "description": "We buy used iPhone, Samsung Galaxy and Google Pixel phones for cash in Los Angeles. Offers within 24 hours. Meet at a safe public spot in LA or mail your phone in.",
+  "description": "We buy used iPhone 14 and newer for cash in Los Angeles. Offers within 24 hours. Meet at a safe public spot in LA or mail your phone in.",
   "areaServed": {"@type": "AdministrativeArea", "name": "Los Angeles County, CA"},
   "address": {"@type": "PostalAddress", "addressLocality": "Los Angeles", "addressRegion": "CA", "addressCountry": "US"},
   "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
@@ -117,13 +117,13 @@ def offer_form(title_tag="h3", title="Get Your Free Cash Offer"):
       <div class="grid2">
         <div class="field"><label for="f-name">Name <span class="req">*</span></label><input id="f-name" name="Name" autocomplete="name" placeholder="Maya Chen" required></div>
         <div class="field"><label for="f-phone">Phone number <span class="req">*</span></label><input id="f-phone" name="Phone" type="tel" autocomplete="tel" placeholder="(323) 555-0147" required></div>
-        <div class="field"><label for="f-model">Phone model <span class="req">*</span></label><input id="f-model" name="Model" placeholder="e.g. iPhone 15 Pro" required></div>
-        <div class="field"><label for="f-storage">Storage</label><select id="f-storage" name="Storage"><option>Not sure</option><option>64GB</option><option>128GB</option><option>256GB</option><option>512GB</option><option>1TB</option></select></div>
+        <div class="field"><label for="f-model">iPhone model <span class="req">*</span></label><select id="f-model" name="Model" required><option value="" disabled selected>Select your iPhone</option><option>iPhone 17 Pro Max</option><option>iPhone 17 Pro</option><option>iPhone Air</option><option>iPhone 17</option><option>iPhone 16 Pro Max</option><option>iPhone 16 Pro</option><option>iPhone 16 Plus</option><option>iPhone 16</option><option>iPhone 16e</option><option>iPhone 15 Pro Max</option><option>iPhone 15 Pro</option><option>iPhone 15 Plus</option><option>iPhone 15</option><option>iPhone 14 Pro Max</option><option>iPhone 14 Pro</option><option>iPhone 14 Plus</option><option>iPhone 14</option><option>Newer model / not listed</option></select></div>
+        <div class="field"><label for="f-storage">Storage</label><select id="f-storage" name="Storage"><option>Not sure</option><option>128GB</option><option>256GB</option><option>512GB</option><option>1TB</option><option>2TB</option></select></div>
         <div class="field"><label for="f-cond">Condition</label><select id="f-cond" name="Condition"><option>Like new</option><option selected>Good, light wear</option><option>Cracked screen or back</option><option>Broken / won't turn on</option></select></div>
         <div class="field"><label for="f-city">City or ZIP</label><input id="f-city" name="City or ZIP" placeholder="e.g. Van Nuys or 91405"></div>
       </div>
       <div class="field"><label for="f-imei">IMEI number <span class="hint">(dial *#06# · <a href="/imei-instructions/">help</a>)</span></label><input id="f-imei" name="IMEI" inputmode="numeric" placeholder="15 digits"></div>
-      <div class="field"><label for="f-desc">Phone description</label><textarea id="f-desc" name="Description" rows="3" placeholder="e.g. iPhone 13 Pro Max, 256GB, unlocked, small scratch on back, comes with box"></textarea></div>
+      <div class="field"><label for="f-desc">Phone description</label><textarea id="f-desc" name="Description" rows="3" placeholder="e.g. Unlocked, battery health 89%, small scratch on back, comes with box"></textarea></div>
       <button class="btn btn-red" type="submit">Get My Offer</button>
       <p class="fine" style="text-align:center">We'll call or text you back. Your info is only used for your offer.</p>
     </form>'''
@@ -177,24 +177,24 @@ FAQ = [
   ("Where do we meet?", "At our safe, public meetup spot in Los Angeles. We'll share the exact location when we schedule your meetup."),
   ("Can I mail my phone in?", "Yes. Accept your offer and we send you a free prepaid shipping label. Once your phone arrives and checks out, we pay you."),
   ("How do I get paid?", "At a meetup, you get paid on the spot. For mail-in, we pay by Zelle, PayPal, Cash App or check."),
-  ("Which phones do you buy?", "iPhone, Samsung Galaxy and Google Pixel phones, including Pro, Pro Max, Ultra and Fold models. Not sure about yours? Just call or text us."),
-  ("How do I find my IMEI number?", "Dial *#06# on the phone. On iPhone you can also go to Settings › General › About. On Android, go to Settings › About phone."),
+  ("Which phones do you buy?", "iPhone 14 and newer, including Plus, Pro, Pro Max, iPhone 16e and iPhone Air. We don't buy iPhone 13 or older, or Android phones."),
+  ("How do I find my IMEI number?", "Dial *#06# on the phone. You can also go to Settings › General › About and scroll down to IMEI."),
   ("Do I have to accept the offer?", "No. Offers are free and there's no obligation."),
   ("What are your hours?", "12pm to 12am, every day of the week."),
 ]
 faq_html = "\n      ".join(f'<details{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(FAQ))
 FAQ_LD = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}
 
-home = head("Sell Your Phone for Cash in Los Angeles | Cash for Phones in LA",
-            "Sell your used iPhone, Samsung or Google Pixel for cash in Los Angeles. Free offer within 24 hours. Safe public meetup in LA or mail-in. Call (818) 381-6996.",
+home = head("Sell Your iPhone for Cash in Los Angeles | Cash for Phones in LA",
+            "Sell your iPhone 14, 15, 16 or 17 for cash in Los Angeles. Free offer within 24 hours. Safe public meetup in LA or mail-in. Call (818) 381-6996.",
             "/", f'<script type="application/ld+json">{json.dumps(LD)}</script>\n<script type="application/ld+json">{json.dumps(FAQ_LD)}</script>\n') + header("/") + f'''
 <main id="top">
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="pill">💵 Cash for phones · Los Angeles, CA · Meet in person or mail it in</span>
-      <h1>Sell Your Phone for Cash in <em>Los Angeles, CA</em></h1>
-      <p class="lede">We buy iPhones, Samsung Galaxy and Google Pixel phones across LA. Send us your phone's details, get a fair cash offer within 24 hours, and get paid at a safe public meetup in LA, or mail your phone in.</p>
+      <span class="pill">💵 Cash for iPhones · Los Angeles, CA · Meet in person or mail it in</span>
+      <h1>Sell Your iPhone for Cash in <em>Los Angeles, CA</em></h1>
+      <p class="lede">We buy iPhone 14 and newer across LA. Send us your iPhone's details, get a fair cash offer within 24 hours, and get paid at a safe public meetup in LA, or mail your phone in.</p>
       <div class="ctas">
         <a class="btn btn-red" href="{TEL}">{PHONE_SVG}Call Now: {PHONE}</a>
         <a class="btn btn-ghost" href="/submit/">Get a Free Offer</a>
@@ -206,7 +206,7 @@ home = head("Sell Your Phone for Cash in Los Angeles | Cash for Phones in LA",
       </div>
     </div>
     <div class="card-est">
-      <h2 style="font-size:1.25rem;color:var(--navy)">Want to sell your phone today?</h2>
+      <h2 style="font-size:1.25rem;color:var(--navy)">Want to sell your iPhone today?</h2>
       <p class="sub">Talk to a real person. Call or text us any day, 12pm to 12am.</p>
       <p style="font-size:1.9rem;font-weight:800;color:var(--navy);margin-top:1rem;font-variant-numeric:tabular-nums">{PHONE}</p>
       <a class="btn btn-red" href="{TEL}">{PHONE_SVG}Call Now</a>
@@ -216,7 +216,7 @@ home = head("Sell Your Phone for Cash in Los Angeles | Cash for Phones in LA",
         <li>Safe public meetup in LA</li>
         <li>Free mail-in shipping label</li>
         <li>Paid on the spot at meetups</li>
-        <li>iPhone, Samsung &amp; Google Pixel</li>
+        <li>iPhone 14 and newer</li>
       </ul>
     </div>
   </div>
@@ -235,19 +235,19 @@ home = head("Sell Your Phone for Cash in Los Angeles | Cash for Phones in LA",
   <div class="wrap">
     <div class="sechead center" style="text-align:center">
       <p class="kicker">What we buy</p>
-      <h2>Phones We Buy in Los Angeles, CA</h2>
-      <p>Fair cash offers on recent phones, based on current market value and condition.</p>
+      <h2>iPhones We Buy in Los Angeles, CA</h2>
+      <p>We buy iPhone 14 and newer. Fair cash offers based on current market value and condition.</p>
     </div>
     <div class="cards">
       <article class="svc">{phone_art("#eef3f0","#dcebe1",'<rect x="42" y="9" width="16" height="4" rx="2" fill="#17171c"/>')}
-        <div class="body"><h3>Sell Your iPhone in Los Angeles</h3><p>iPhone 16, 15, 14 and older, including Pro and Pro Max models. Fair cash offers for phones in good condition.</p><a class="more" href="/submit/">Get my iPhone offer →</a></div></article>
+        <div class="body"><h3>iPhone 17 Series &amp; iPhone Air</h3><p>iPhone 17, 17 Pro, 17 Pro Max and iPhone Air. Top offers for the newest models.</p><a class="more" href="/submit/">Get my offer →</a></div></article>
       <article class="svc">{phone_art("#e8f3ec","#cfe6d7",'<circle cx="50" cy="15" r="2" fill="#17171c"/>')}
-        <div class="body"><h3>Sell Your Samsung Galaxy</h3><p>Galaxy S25, S24 and S23 series, plus Z Fold and Z Flip. Quick offers and local meetups.</p><a class="more" href="/submit/">Get my Samsung offer →</a></div></article>
+        <div class="body"><h3>iPhone 16 &amp; 15 Series</h3><p>iPhone 16, 16 Plus, 16 Pro, 16 Pro Max, 16e and the full iPhone 15 lineup.</p><a class="more" href="/submit/">Get my offer →</a></div></article>
       <article class="svc">{phone_art("#f1f2f4","#dfe1e6",'<rect x="34" y="20" width="32" height="8" rx="4" fill="#17171c" opacity=".7"/>')}
-        <div class="body"><h3>Sell Your Google Pixel</h3><p>Pixel 9, 8 and 7 series including Pro and Fold models. Quick offers and same-day meetups.</p><a class="more" href="/submit/">Get my Pixel offer →</a></div></article>
+        <div class="body"><h3>iPhone 14 Series</h3><p>iPhone 14, 14 Plus, 14 Pro and 14 Pro Max. Fair cash offers based on condition.</p><a class="more" href="/submit/">Get my offer →</a></div></article>
     </div>
     <div class="chipsrow">
-      <span class="chip">iPhone 16 Pro Max</span><span class="chip">iPhone 15 Pro</span><span class="chip">iPhone 14</span><span class="chip">iPhone 13</span><span class="chip">Galaxy S25 Ultra</span><span class="chip">Galaxy S24</span><span class="chip">Galaxy Z Fold</span><span class="chip">Pixel 9 Pro</span>
+      <span class="chip">iPhone 17 Pro Max</span><span class="chip">iPhone 17 Pro</span><span class="chip">iPhone Air</span><span class="chip">iPhone 17</span><span class="chip">iPhone 16 Pro Max</span><span class="chip">iPhone 16</span><span class="chip">iPhone 16e</span><span class="chip">iPhone 15 Pro Max</span><span class="chip">iPhone 15</span><span class="chip">iPhone 14 Pro Max</span><span class="chip">iPhone 14</span>
     </div>
   </div>
 </section>
@@ -357,7 +357,7 @@ write("/", home)
 
 # ---------------- SUBMIT ----------------
 submit = head("Submit Your Phone for a Free Cash Offer | Cash for Phones in LA",
-              "Tell us about your phone and get a free cash offer within 24 hours. iPhone, Samsung and Google Pixel. Meet in Los Angeles or mail it in.",
+              "Tell us about your phone and get a free cash offer within 24 hours. iPhone 14 and newer. Meet in Los Angeles or mail it in.",
               "/submit/") + header("/submit/") + f'''
 <main>
 <section class="pagehero"><div class="wrap">
@@ -389,7 +389,7 @@ def howto(title, steps, tips):
     s = "".join(f"<li>{x}</li>" for x in steps); t = "".join(f"<li>{x}</li>" for x in tips)
     return f'<div class="howto"><h2 style="font-size:1.25rem">{title}</h2><ol>{s}</ol><div class="tips"><b>Tips</b><ul>{t}</ul></div></div>'
 imei = head("How to Find Your IMEI Number | Cash for Phones in LA",
-            "Find your phone's 15-digit IMEI number on iPhone or Android in seconds. Dial *#06# or follow these steps.",
+            "Find your iPhone's 15-digit IMEI number in seconds. Dial *#06# or follow these steps.",
             "/imei-instructions/") + header("/imei-instructions/") + f'''
 <main>
 <section class="pagehero"><div class="wrap">
@@ -399,10 +399,9 @@ imei = head("How to Find Your IMEI Number | Cash for Phones in LA",
 </div></section>
 <section class="sec soft">
   <div class="wrap">
-    <div class="steps3">
+    <div class="steps3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
       {howto("iPhone", ["Open the Phone app and dial <code>*#06#</code>", "Your IMEI number appears on screen right away", "Or go to Settings › General › About", "Scroll down to find your IMEI"], ["The IMEI is a 15-digit number", "Take a screenshot for easy reference", "Dual SIM iPhones have two IMEI numbers"])}
-      {howto("Android", ["Open the Phone app and dial <code>*#06#</code>", "Your IMEI number displays automatically", "Or go to Settings › About phone", "Look for IMEI or IMEI information", "Some devices show it under Status or Phone identity"], ["Location varies by manufacturer", "Samsung: Settings › About phone › Status", "Google Pixel: Settings › About phone › IMEI"])}
-      {howto("Other ways", ["Check the SIM card tray, where the IMEI is often printed", "Look at the label on the original box", "On phones with a removable back, check under the battery", "On older iPhones, check the back of the device"], ["The SIM tray works even if the phone won't turn on", "Keep your original box for warranty purposes", "Never share your IMEI publicly online"])}
+      {howto("If your iPhone won't turn on", ["Look at the label on the original box", "Sign in at account.apple.com and open Devices", "Or connect it to a Mac (Finder) or PC (Apple Devices app) and click the serial number until IMEI appears"], ["US iPhone 14 and newer use eSIM, so there is no SIM tray to check", "Keep your original box for warranty purposes", "Never share your IMEI publicly online"])}
     </div>
     <div class="panel" style="margin-top:2rem">
       <h2>Important information</h2>
