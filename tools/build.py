@@ -20,7 +20,7 @@ LD = {
   "@context": "https://schema.org", "@type": "LocalBusiness",
   "name": "Cash for Phones in LA", "url": SITE + "/",
   "telephone": "+1-818-381-6996", "email": EMAIL,
-  "description": "We buy used iPhone, Samsung Galaxy and Google Pixel phones for cash in Los Angeles. Offers within 24 hours, free pickup and safe public meetups.",
+  "description": "We buy used iPhone, Samsung Galaxy and Google Pixel phones for cash in Los Angeles. Offers within 24 hours. Meet at a safe public spot in LA or mail your phone in.",
   "areaServed": {"@type": "AdministrativeArea", "name": "Los Angeles County, CA"},
   "address": {"@type": "PostalAddress", "addressLocality": "Los Angeles", "addressRegion": "CA", "addressCountry": "US"},
   "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
@@ -90,7 +90,7 @@ FINAL = f'''<section class="final">
 
 FOOTER = f'''<footer>
   <div class="wrap">
-    <div><h4>Cash for Phones in LA</h4><p>Fast, fair cash for used phones in Los Angeles. Free pickup and safe public meetups.</p></div>
+    <div><h4>Cash for Phones in LA</h4><p>Fast, fair cash for used phones in Los Angeles. Safe public meetups in LA, or mail your phone in.</p></div>
     <div><h4>Quick links</h4><ul><li><a href="/">Home</a></li><li><a href="/submit/">Submit Device</a></li><li><a href="/imei-instructions/">IMEI Instructions</a></li><li><a href="/contact/">Contact</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>12pm – 12am daily</li><li>Serving all of LA County</li></ul></div>
     <div class="copy"><span>© <span id="yr">2026</span> Cash for Phones in LA. All rights reserved.</span><span><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></span></div>
@@ -174,7 +174,8 @@ def phone_art(bg, screen, extra):
 
 FAQ = [
   ("How fast will I get an offer?", "Within 24 hours of sending us your phone's details. Call or text us for a faster answer."),
-  ("Where do we meet?", "Always at a secure public location, or we come to you with a free pickup."),
+  ("Where do we meet?", "At our safe, public meetup spot in Los Angeles. We'll share the exact location when we schedule your meetup."),
+  ("Can I mail my phone in?", "Yes. If you can't meet in person, you can mail your phone to us. Call or text (818) 381-6996 and we'll walk you through it."),
   ("Which phones do you buy?", "iPhone, Samsung Galaxy and Google Pixel phones, including Pro, Pro Max, Ultra and Fold models. Not sure about yours? Just call or text us."),
   ("How do I find my IMEI number?", "Dial *#06# on the phone. On iPhone you can also go to Settings › General › About. On Android, go to Settings › About phone."),
   ("Do I have to accept the offer?", "No. Offers are free and there's no obligation."),
@@ -184,15 +185,15 @@ faq_html = "\n      ".join(f'<details{" open" if i==0 else ""}><summary>{q}</sum
 FAQ_LD = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}
 
 home = head("Sell Your Phone for Cash in Los Angeles | Cash for Phones in LA",
-            "Sell your used iPhone, Samsung or Google Pixel for cash in Los Angeles. Free offer within 24 hours, free pickup, safe public meetups. Call (818) 381-6996.",
+            "Sell your used iPhone, Samsung or Google Pixel for cash in Los Angeles. Free offer within 24 hours. Safe public meetup in LA or mail-in. Call (818) 381-6996.",
             "/", f'<script type="application/ld+json">{json.dumps(LD)}</script>\n<script type="application/ld+json">{json.dumps(FAQ_LD)}</script>\n') + header("/") + f'''
 <main id="top">
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="pill">💵 Cash for phones · Los Angeles, CA · Free pickup available</span>
+      <span class="pill">💵 Cash for phones · Los Angeles, CA · Meet in person or mail it in</span>
       <h1>Sell Your Phone for Cash in <em>Los Angeles, CA</em></h1>
-      <p class="lede">We buy iPhones, Samsung Galaxy and Google Pixel phones across LA. Send us your phone's details, get a fair cash offer within 24 hours, and get paid at a safe public meetup or a free pickup.</p>
+      <p class="lede">We buy iPhones, Samsung Galaxy and Google Pixel phones across LA. Send us your phone's details, get a fair cash offer within 24 hours, and get paid at a safe public meetup in LA, or mail your phone in.</p>
       <div class="ctas">
         <a class="btn btn-red" href="{TEL}">{PHONE_SVG}Call Now: {PHONE}</a>
         <a class="btn btn-ghost" href="/submit/">Get a Free Offer</a>
@@ -200,7 +201,7 @@ home = head("Sell Your Phone for Cash in Los Angeles | Cash for Phones in LA",
       <div class="badges">
         {google_badge()}
         <div class="badge"><div style="width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800">✓</div><div><b>24h</b><span class="sm">Offer guarantee</span></div></div>
-        <div class="badge"><div style="width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800">✓</div><div><b>Free</b><span class="sm">Pickup in LA</span></div></div>
+        <div class="badge"><div style="width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800">✓</div><div><b>Mail-in</b><span class="sm">Option available</span></div></div>
       </div>
     </div>
     <div class="card-est">
@@ -211,8 +212,9 @@ home = head("Sell Your Phone for Cash in Los Angeles | Cash for Phones in LA",
       <a class="btn btn-navy" href="/submit/" style="margin-top:.6rem">Get a Free Offer Online</a>
       <ul class="checks">
         <li>Offer within 24 hours</li>
-        <li>Free pickup or safe public meetup</li>
-        <li>Paid on the spot</li>
+        <li>Safe public meetup in LA</li>
+        <li>Mail-in option available</li>
+        <li>Paid on the spot at meetups</li>
         <li>iPhone, Samsung &amp; Google Pixel</li>
       </ul>
     </div>
@@ -222,7 +224,7 @@ home = head("Sell Your Phone for Cash in Los Angeles | Cash for Phones in LA",
 <div class="stats">
   <div class="wrap">
     <div class="stat"><b>24h</b><span>Offer turnaround</span></div>
-    <div class="stat"><b>Free</b><span>Pickup in LA</span></div>
+    <div class="stat"><b>Mail-in</b><span>Option available</span></div>
     <div class="stat"><b>12–12</b><span>Open every day</span></div>
     <div class="stat"><b>7 days</b><span>A week</span></div>
   </div>
@@ -282,7 +284,7 @@ home = head("Sell Your Phone for Cash in Los Angeles | Cash for Phones in LA",
       <div class="points">
         <div class="point"><span class="n">01</span><div><h3>Fair market prices</h3><p>Offers based on current resale value and your phone's real condition.</p></div></div>
         <div class="point"><span class="n">02</span><div><h3>Fast offers</h3><p>Every submission gets an offer within 24 hours.</p></div></div>
-        <div class="point"><span class="n">03</span><div><h3>Safe transactions</h3><p>All meetups happen at secure public locations, or we pick up for free.</p></div></div>
+        <div class="point"><span class="n">03</span><div><h3>Safe transactions</h3><p>All meetups happen at a secure public location in LA, or you can mail your phone in.</p></div></div>
         <div class="point"><span class="n">04</span><div><h3>Open late, every day</h3><p>12pm to 12am, seven days a week.</p></div></div>
       </div>
       <a class="btn btn-navy" href="{TEL}" style="margin-top:1.8rem">Call {PHONE}</a>
@@ -302,7 +304,7 @@ home = head("Sell Your Phone for Cash in Los Angeles | Cash for Phones in LA",
     <div class="process">
       <div class="proc"><h3>Send your details</h3><p>Call, text or fill out the form with your model, condition and IMEI. Photos help us make an accurate offer.</p></div>
       <div class="proc"><h3>Get your offer</h3><p>We review your phone and send a firm cash offer within 24 hours.</p></div>
-      <div class="proc"><h3>Pick a time and place</h3><p>Choose a safe public meetup spot or a free pickup at your location.</p></div>
+      <div class="proc"><h3>Meet up or mail it in</h3><p>Meet us at our safe public meetup spot in Los Angeles, or mail your phone to us.</p></div>
       <div class="proc"><h3>Get paid</h3><p>We check the phone in person and pay you on the spot.</p></div>
     </div>
   </div>
@@ -311,9 +313,9 @@ home = head("Sell Your Phone for Cash in Los Angeles | Cash for Phones in LA",
 <section class="sec soft" id="areas">
   <div class="wrap">
     <div class="sechead">
-      <p class="kicker">Service areas</p>
-      <h2>Buying Phones Across Los Angeles County</h2>
-      <p>Free pickup and safe public meetups throughout LA County. Not sure if we cover your area? Call or text {PHONE}.</p>
+      <p class="kicker">How to sell</p>
+      <h2>Meet in Los Angeles or Mail It In</h2>
+      <p>Meet us at our safe public meetup spot in Los Angeles. Can't make it in person? Mail your phone in instead. Questions? Call or text {PHONE}.</p>
     </div>
   </div>
 </section>
@@ -334,7 +336,7 @@ write("/", home)
 
 # ---------------- SUBMIT ----------------
 submit = head("Submit Your Phone for a Free Cash Offer | Cash for Phones in LA",
-              "Tell us about your phone and get a free cash offer within 24 hours. iPhone, Samsung and Google Pixel. Los Angeles pickup and meetups.",
+              "Tell us about your phone and get a free cash offer within 24 hours. iPhone, Samsung and Google Pixel. Meet in Los Angeles or mail it in.",
               "/submit/") + header("/submit/") + f'''
 <main>
 <section class="pagehero"><div class="wrap">
@@ -463,7 +465,7 @@ privacy_body = f'''
 <h2>Information we collect</h2>
 <ul><li>Details you send us in our forms: your name, phone number, email address, city or ZIP code, and details about your device such as model, condition and IMEI number.</li><li>Messages you send us by phone, text or email.</li></ul>
 <h2>How we use it</h2>
-<ul><li>To review your device and send you an offer.</li><li>To contact you about your offer and arrange a meetup or pickup.</li><li>To check that a device is genuine and not reported lost or stolen.</li></ul>
+<ul><li>To review your device and send you an offer.</li><li>To contact you about your offer and arrange a meetup or mail-in.</li><li>To check that a device is genuine and not reported lost or stolen.</li></ul>
 <h2>Sharing</h2>
 <p>We do not sell your personal information. Form submissions are delivered to us by email through a form service (Web3Forms). We may share information when required by law, such as with law enforcement for a device reported stolen.</p>
 <h2>Keeping your information</h2>
@@ -480,8 +482,8 @@ terms_body = f'''
 <ul><li>Offers are free and you are never obligated to accept one.</li><li>Offers are based on the information you provide. The final price is confirmed when we inspect the device in person, and it may change if the device's condition differs from what was described.</li><li>Offers may expire, since used phone values change over time.</li></ul>
 <h2>Your device</h2>
 <ul><li>You must be the legal owner of the device, or be authorized to sell it.</li><li>We do not buy devices that are reported lost or stolen, or that are blacklisted. We may check the IMEI before buying.</li><li>Back up and remove your personal data before the sale. We are not responsible for data left on a device.</li></ul>
-<h2>Meetups and pickups</h2>
-<p>Meetups take place at secure public locations, or at a pickup location you choose. Payment is made in person when the sale is completed.</p>
+<h2>Meetups and mail-in</h2>
+<p>Meetups take place at a secure public location in Los Angeles, and payment is made in person when the sale is completed. For phones sent by mail, we confirm the final price after we receive and inspect the device.</p>
 <h2>Website</h2>
 <p>We try to keep the information on this website accurate, but it may change without notice. This website is provided as is.</p>
 <h2>Contact</h2>
