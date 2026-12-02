@@ -134,6 +134,12 @@ def write(path, html):
     open(os.path.join(d, "index.html") if not path.endswith(".html") else os.path.join(ROOT, path.strip("/")), "w").write(html)
 
 # ---------------- HOME ----------------
+def google_badge(extra_style=""):
+    if not RATING:
+        return ""
+    cnt = f"{REVIEW_COUNT} Google Reviews" if REVIEW_COUNT else "Google Reviews"
+    return f'''<a class="badge" href="{GOOGLE_URL}" target="_blank" rel="noopener" style="text-decoration:none;{extra_style}">{G_SVG}<div><b>{RATING}</b> <span class="st">★★★★★</span><span class="sm">{cnt}</span></div></a>'''
+
 def reviews_html():
     badge = ""
     if RATING:
@@ -192,6 +198,7 @@ home = head("Sell Your Phone for Cash in Los Angeles | Cash for Phones in LA",
         <a class="btn btn-ghost" href="/submit/">Get a Free Offer</a>
       </div>
       <div class="badges">
+        {google_badge()}
         <div class="badge"><div style="width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800">✓</div><div><b>24h</b><span class="sm">Offer guarantee</span></div></div>
         <div class="badge"><div style="width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800">✓</div><div><b>Free</b><span class="sm">Pickup in LA</span></div></div>
       </div>
