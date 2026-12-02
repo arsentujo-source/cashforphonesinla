@@ -499,5 +499,5 @@ urls = ["/", "/submit/", "/imei-instructions/", "/contact/", "/privacy/", "/term
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>2026-12-02</lastmod></url>\n" for u in urls) + "</urlset>\n")
 open(os.path.join(ROOT, ".nojekyll"), "w").write("")
-open(os.path.join(ROOT, "README.md"), "w").write("# cashforphonesinla.com\n\nStatic website for Cash for Phones in LA. Plain HTML + CSS, no build step.\n\n- Pages: `index.html`, `submit/`, `imei-instructions/`, `contact/`, `privacy/`, `terms/`, `thanks/`\n- Styles: `assets/style.css`\n- Forms post to FormSubmit and are emailed to sales@cashforphonesinla.com\n- Hosted on GitHub Pages (`CNAME` sets the custom domain)\n")
+open(os.path.join(ROOT, "README.md"), "w").write("# cashforphonesinla.com\n\nStatic website for Cash for Phones in LA. Plain HTML + CSS, no build step.\n\n- Pages: `index.html`, `submit/`, `imei-instructions/`, `contact/`, `privacy/`, `terms/`, `thanks/`\n- Styles: `assets/style.css`\n- Forms post to Web3Forms (submissions also saved in the Web3Forms dashboard)\n- Edit `tools/build.py`, then run `python3 tools/build.py` to regenerate every page\n- Hosted on GitHub Pages (`CNAME` sets the custom domain)\n")
 print("built")
