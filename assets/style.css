@@ -35,16 +35,16 @@ header .wrap{display:flex;align-items:center;gap:1.5rem;padding-block:.7rem}
 .logo{display:flex;align-items:center;gap:.6rem;text-decoration:none}
 .logo .mark{width:42px;height:42px;border-radius:10px;background:var(--navy);display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:1.3rem}
 .logo strong{display:block;font-size:1.15rem;line-height:1.1;color:var(--navy)}
-.logo small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.logo small{display:block;white-space:nowrap;font-size:.62rem;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
 nav.main{display:flex;gap:1.3rem;margin-left:auto;font-weight:600;font-size:.92rem}
-nav.main a{text-decoration:none}
+nav.main a{text-decoration:none;white-space:nowrap}
 nav.main a:hover{color:var(--red)}
 .hcall{display:flex;align-items:center;gap:1rem}
 .hcall .num{text-align:right;line-height:1.1}
 .hcall .num small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;color:var(--muted)}
-.hcall .num a{font-weight:800;font-size:1.15rem;text-decoration:none;color:var(--navy)}
-@media (max-width:1000px){nav.main{display:none}.hcall{margin-left:auto}}
-@media (max-width:560px){.hcall .num{display:none}.topbar .right{display:none}}
+.hcall .num a{white-space:nowrap;font-weight:800;font-size:1.15rem;text-decoration:none;color:var(--navy)}
+@media (max-width:1100px){nav.main{display:none}.hcall{margin-left:auto}}
+@media (max-width:560px){.hcall .num{display:none}.topbar .right{display:none}.logo small{display:none}}
 
 /* hero */
 .hero{background:radial-gradient(1200px 500px at 80% 0%,#1f3a2a 0%,transparent 60%),linear-gradient(160deg,var(--navy) 0%,#1d1d23 100%);color:var(--white)}
@@ -244,3 +244,15 @@ code,.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:va
 .thanks .wrap{display:grid;gap:1rem;justify-items:center;padding-block:4rem}
 .thanks .ok{width:72px;height:72px;border-radius:50%;background:var(--pale);color:var(--red);display:grid;place-items:center;font-size:2rem;font-weight:800}
 .hp{position:absolute;left:-9999px}
+
+/* two ways to sell */
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.way{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1.6rem;display:flex;flex-direction:column;gap:.8rem;min-width:0}
+.way p{color:var(--muted)}
+.way .checks{margin:0}
+.way .btn{margin-top:auto;align-self:flex-start}
+.waytag{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:.3rem .7rem;border-radius:6px}
+.waytag.green{background:var(--red)}
+.mailsteps{margin:0;padding-left:1.2rem;display:grid;gap:.55rem;color:var(--muted)}
+.mailsteps b{color:var(--ink)}
+@media (max-width:860px){.ways{grid-template-columns:1fr}}

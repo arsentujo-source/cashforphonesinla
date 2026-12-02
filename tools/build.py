@@ -29,8 +29,8 @@ LD = {
 }
 
 CUR = ' aria-current="page"'
-NAV = [("/", "Home"), ("/submit/", "Submit Device"), ("/#how", "How It Works"),
-       ("/imei-instructions/", "IMEI Instructions"), ("/#faq", "FAQ"), ("/contact/", "Contact")]
+NAV = [("/", "Home"), ("/submit/", "Submit Device"), ("/#how", "How It Works"), ("/#mail", "Mail-In"),
+       ("/#faq", "FAQ"), ("/contact/", "Contact")]
 
 def head(title, desc, path, extra=""):
     return f'''<!doctype html>
@@ -63,7 +63,7 @@ def header(active):
     return f'''<div class="topbar">
   <div class="wrap">
     <span><span class="dot"></span><b>Open today 12pm – 12am</b> · Offers within 24 hours</span>
-    <span class="right">Serving all of LA County · <a href="mailto:{EMAIL}">{EMAIL}</a></span>
+    <span class="right">Meetups in Los Angeles · Free mail-in · <a href="mailto:{EMAIL}">{EMAIL}</a></span>
   </div>
 </div>
 <header>
@@ -175,7 +175,8 @@ def phone_art(bg, screen, extra):
 FAQ = [
   ("How fast will I get an offer?", "Within 24 hours of sending us your phone's details. Call or text us for a faster answer."),
   ("Where do we meet?", "At our safe, public meetup spot in Los Angeles. We'll share the exact location when we schedule your meetup."),
-  ("Can I mail my phone in?", "Yes. If you can't meet in person, you can mail your phone to us. Call or text (818) 381-6996 and we'll walk you through it."),
+  ("Can I mail my phone in?", "Yes. Accept your offer and we send you a free prepaid shipping label. Once your phone arrives and checks out, we pay you."),
+  ("How do I get paid?", "At a meetup, you get paid on the spot. For mail-in, we pay by Zelle, PayPal, Cash App or check."),
   ("Which phones do you buy?", "iPhone, Samsung Galaxy and Google Pixel phones, including Pro, Pro Max, Ultra and Fold models. Not sure about yours? Just call or text us."),
   ("How do I find my IMEI number?", "Dial *#06# on the phone. On iPhone you can also go to Settings › General › About. On Android, go to Settings › About phone."),
   ("Do I have to accept the offer?", "No. Offers are free and there's no obligation."),
@@ -201,7 +202,7 @@ home = head("Sell Your Phone for Cash in Los Angeles | Cash for Phones in LA",
       <div class="badges">
         {google_badge()}
         <div class="badge"><div style="width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800">✓</div><div><b>24h</b><span class="sm">Offer guarantee</span></div></div>
-        <div class="badge"><div style="width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800">✓</div><div><b>Mail-in</b><span class="sm">Option available</span></div></div>
+        <div class="badge"><div style="width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800">✓</div><div><b>Free</b><span class="sm">Mail-in shipping</span></div></div>
       </div>
     </div>
     <div class="card-est">
@@ -213,7 +214,7 @@ home = head("Sell Your Phone for Cash in Los Angeles | Cash for Phones in LA",
       <ul class="checks">
         <li>Offer within 24 hours</li>
         <li>Safe public meetup in LA</li>
-        <li>Mail-in option available</li>
+        <li>Free mail-in shipping label</li>
         <li>Paid on the spot at meetups</li>
         <li>iPhone, Samsung &amp; Google Pixel</li>
       </ul>
@@ -224,7 +225,7 @@ home = head("Sell Your Phone for Cash in Los Angeles | Cash for Phones in LA",
 <div class="stats">
   <div class="wrap">
     <div class="stat"><b>24h</b><span>Offer turnaround</span></div>
-    <div class="stat"><b>Mail-in</b><span>Option available</span></div>
+    <div class="stat"><b>Free</b><span>Mail-in shipping</span></div>
     <div class="stat"><b>12–12</b><span>Open every day</span></div>
     <div class="stat"><b>7 days</b><span>A week</span></div>
   </div>
@@ -304,18 +305,38 @@ home = head("Sell Your Phone for Cash in Los Angeles | Cash for Phones in LA",
     <div class="process">
       <div class="proc"><h3>Send your details</h3><p>Call, text or fill out the form with your model, condition and IMEI. Photos help us make an accurate offer.</p></div>
       <div class="proc"><h3>Get your offer</h3><p>We review your phone and send a firm cash offer within 24 hours.</p></div>
-      <div class="proc"><h3>Meet up or mail it in</h3><p>Meet us at our safe public meetup spot in Los Angeles, or mail your phone to us.</p></div>
+      <div class="proc"><h3>Meet up or mail it in</h3><p>Meet us at our safe public meetup spot in Los Angeles, or ship your phone free with our prepaid label.</p></div>
       <div class="proc"><h3>Get paid</h3><p>We check the phone in person and pay you on the spot.</p></div>
     </div>
   </div>
 </section>
 
-<section class="sec soft" id="areas">
+<section class="sec soft" id="mail">
   <div class="wrap">
     <div class="sechead">
-      <p class="kicker">How to sell</p>
-      <h2>Meet in Los Angeles or Mail It In</h2>
-      <p>Meet us at our safe public meetup spot in Los Angeles. Can't make it in person? Mail your phone in instead. Questions? Call or text {PHONE}.</p>
+      <p class="kicker">Two ways to sell</p>
+      <h2>Meet in Los Angeles or Mail It In for Free</h2>
+      <p>Pick whatever is easier for you. Questions? Call or text {PHONE}.</p>
+    </div>
+    <div class="ways">
+      <div class="way">
+        <span class="waytag">In person</span>
+        <h3>Meet us in Los Angeles</h3>
+        <p>Meet at our safe, public meetup spot in LA. We check your phone in front of you and pay you on the spot.</p>
+        <ul class="checks"><li>Safe public location</li><li>Paid on the spot</li><li>Open 12pm – 12am daily</li></ul>
+        <a class="btn btn-navy" href="{TEL}">Schedule a Meetup</a>
+      </div>
+      <div class="way">
+        <span class="waytag green">By mail</span>
+        <h3>Mail your phone in for free</h3>
+        <p>Can't meet in person? We send you a free prepaid shipping label. You don't pay anything to ship.</p>
+        <ol class="mailsteps">
+          <li><b>Get your offer.</b> Submit your phone online or call/text us.</li>
+          <li><b>Ship it free.</b> Accept the offer and we send you a prepaid shipping label. Pack your phone securely and drop it off.</li>
+          <li><b>Get paid.</b> Once your phone arrives and checks out, we pay you by Zelle, PayPal, Cash App or check.</li>
+        </ol>
+        <a class="btn btn-red" href="/submit/">Get My Mail-In Offer</a>
+      </div>
     </div>
   </div>
 </section>
@@ -483,7 +504,7 @@ terms_body = f'''
 <h2>Your device</h2>
 <ul><li>You must be the legal owner of the device, or be authorized to sell it.</li><li>We do not buy devices that are reported lost or stolen, or that are blacklisted. We may check the IMEI before buying.</li><li>Back up and remove your personal data before the sale. We are not responsible for data left on a device.</li></ul>
 <h2>Meetups and mail-in</h2>
-<p>Meetups take place at a secure public location in Los Angeles, and payment is made in person when the sale is completed. For phones sent by mail, we confirm the final price after we receive and inspect the device.</p>
+<p>Meetups take place at a secure public location in Los Angeles, and payment is made in person when the sale is completed. For phones sent by mail, we provide a prepaid shipping label, confirm the final price after we receive and inspect the device, and pay by Zelle, PayPal, Cash App or check.</p>
 <h2>Website</h2>
 <p>We try to keep the information on this website accurate, but it may change without notice. This website is provided as is.</p>
 <h2>Contact</h2>
