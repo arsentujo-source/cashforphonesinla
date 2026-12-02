@@ -177,9 +177,9 @@ FAQ = [
   ("Where do we meet?", "At our safe, public meetup spot in Los Angeles. We'll share the exact location when we schedule your meetup."),
   ("Can I mail my phone in?", "Yes. Accept your offer and we send you a free prepaid shipping label. Once your phone arrives and checks out, we pay you."),
   ("How do I get paid?", "At a meetup, you get paid on the spot. For mail-in, we pay by Zelle, PayPal, Cash App or check."),
-  ("Which phones do you buy?", "iPhone 14 and newer, including iPhone 18 Pro, 18 Pro Max and iPhone Duo. Samsung Galaxy S25 and newer (S25, S25+, S25 Ultra, S25 Edge, S25 FE, S26, S26+, S26 Ultra), Galaxy Z Fold6 and newer, Galaxy Z Flip6 and newer, and Google Pixel 10 and newer (Pixel 10, 10 Pro, 10 Pro XL, 10 Pro Fold and the Pixel 11 series). We don't buy older models or other brands."),
+  ("Which phones do you buy?", "iPhone 14 and newer, including iPhone 18 Pro, 18 Pro Max and iPhone Duo. Samsung Galaxy S25 and newer (S25, S25+, S25 Ultra, S25 Edge, S25 FE, S26, S26+, S26 Ultra), Galaxy Z Fold6 and newer, Galaxy Z Flip6 and newer, and Google Pixel 10 and newer (Pixel 10, 10 Pro, 10 Pro XL, 10 Pro Fold and the Pixel 11 series). We don't buy Pixel 10a, older models or other brands."),
   ("How do I find my IMEI number?", "Dial *#06# on the phone. On iPhone you can also go to Settings › General › About. On Samsung or Pixel, go to Settings › About phone."),
-  ("Do you buy carrier-locked or financed iPhones?", "Yes. We buy iPhones that are carrier-locked or still being paid off. Just tell us when you submit your phone."),
+  ("Do you buy carrier-locked or financed phones?", "Yes. We buy iPhone, Samsung and Pixel phones that are carrier-locked or still being paid off. Just tell us when you submit your phone."),
   ("Do I have to accept the offer?", "No. Offers are free and there's no obligation."),
   ("What are your hours?", "8am to 8pm, every day of the week."),
 ]
@@ -218,7 +218,7 @@ home = head("Sell Your iPhone, Samsung or Pixel for Cash in Los Angeles | Cash f
         <li>Free mail-in shipping label</li>
         <li>Paid on the spot at meetups</li>
         <li>iPhone 14+, Samsung S25+, Fold/Flip 6+, Pixel 10+</li>
-        <li>Locked or financed iPhones OK</li>
+        <li>Locked or financed phones OK</li>
       </ul>
     </div>
   </div>
@@ -238,7 +238,7 @@ home = head("Sell Your iPhone, Samsung or Pixel for Cash in Los Angeles | Cash f
     <div class="sechead center" style="text-align:center">
       <p class="kicker">What we buy</p>
       <h2>Phones We Buy in Los Angeles, CA</h2>
-      <p>We buy iPhone 14 and newer, Samsung Galaxy S25 and newer, Galaxy Z Fold and Flip 6 and newer, and Google Pixel 10 and newer.</p>
+      <p>We buy iPhone 14 and newer, Samsung Galaxy S25 and newer, Galaxy Z Fold and Flip 6 and newer, and Google Pixel 10 and newer. Locked and financed phones are OK.</p>
     </div>
     <div class="cards">
       <article class="svc">{phone_art("#e8f3ec","#cfe6d7",'<rect x="40" y="9" width="20" height="4" rx="2" fill="#17171c"/>')}
@@ -252,7 +252,7 @@ home = head("Sell Your iPhone, Samsung or Pixel for Cash in Los Angeles | Cash f
       <article class="svc"><div class="art" style="background:#f1f2f4"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="14" width="34" height="72" rx="6" fill="#17171c"/><rect x="52" y="14" width="34" height="72" rx="6" fill="#17171c"/><rect x="18" y="19" width="26" height="62" rx="3" fill="#dfe1e6"/><rect x="56" y="19" width="26" height="62" rx="3" fill="#dfe1e6"/><circle cx="50" cy="50" r="11" fill="#29a35a"/><text x="50" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Arial">$</text></svg></div>
         <div class="body"><h3>Galaxy Z Fold &amp; Z Flip</h3><p>Z Fold8 Ultra, Fold8, Fold7, Fold6, Z Flip8, Flip7, Flip7 FE and Flip6.</p><a class="more" href="/submit/">Get my offer →</a></div></article>
       <article class="svc"><div class="art" style="background:#eef1f6"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="28" y="6" width="44" height="88" rx="11" fill="#17171c"/><rect x="32" y="12" width="36" height="76" rx="7" fill="#dde3ee"/><rect x="32" y="22" width="36" height="9" rx="4.5" fill="#17171c"/><circle cx="50" cy="56" r="11" fill="#29a35a"/><text x="50" y="61" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Arial">$</text></svg></div>
-        <div class="body"><h3>Google Pixel 10 &amp; 11</h3><p>Pixel 11, 11 Pro, 11 Pro XL, 11 Pro Fold and the full Pixel 10 lineup.</p><a class="more" href="/submit/">Get my offer →</a></div></article>
+        <div class="body"><h3>Google Pixel 10 &amp; 11</h3><p>Pixel 11, 11 Pro, 11 Pro XL, 11 Pro Fold, plus Pixel 10, 10 Pro, 10 Pro XL and 10 Pro Fold.</p><a class="more" href="/submit/">Get my offer →</a></div></article>
     </div>
     <div class="chipsrow">
       <span class="chip">iPhone Duo</span><span class="chip">iPhone 18 Pro Max</span><span class="chip">iPhone 18 Pro</span><span class="chip">iPhone 17 Pro Max</span><span class="chip">iPhone 17 Pro</span><span class="chip">iPhone Air</span><span class="chip">iPhone 17</span><span class="chip">iPhone 16 Pro Max</span><span class="chip">iPhone 16</span><span class="chip">iPhone 16e</span><span class="chip">iPhone 15 Pro Max</span><span class="chip">iPhone 15</span><span class="chip">iPhone 14 Pro Max</span><span class="chip">iPhone 14</span><span class="chip">Galaxy S26 Ultra</span><span class="chip">Galaxy S26</span><span class="chip">Galaxy S25 Ultra</span><span class="chip">Galaxy S25</span><span class="chip">Galaxy Z Fold8</span><span class="chip">Galaxy Z Fold7</span><span class="chip">Galaxy Z Flip8</span><span class="chip">Galaxy Z Flip7</span><span class="chip">Pixel 11 Pro XL</span><span class="chip">Pixel 11 Pro Fold</span><span class="chip">Pixel 11</span><span class="chip">Pixel 10 Pro</span><span class="chip">Pixel 10</span>
