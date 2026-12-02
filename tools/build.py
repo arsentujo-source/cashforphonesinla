@@ -6,8 +6,8 @@ TEL = "tel:8183816996"
 EMAIL = "sales@cashforphonesinla.com"
 GOOGLE_URL = "https://share.google/S7azJ2mzqyx8BslBH"
 # Google reviews shown on the home page. RATING / REVIEW_COUNT come from the Google profile.
-RATING = ""          # e.g. "5.0"
-REVIEW_COUNT = ""    # e.g. "12"
+RATING = "5.0"          # e.g. "5.0"
+REVIEW_COUNT = "45"    # e.g. "12"
 REVIEWS = [          # (name, text, when) copied from Google
 ]
 FORM = "https://api.web3forms.com/submit"
