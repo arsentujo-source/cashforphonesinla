@@ -271,3 +271,11 @@ code,.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:va
 .reel{flex:0 0 280px;scroll-snap-align:start;position:relative;aspect-ratio:280/346;overflow:hidden;border-radius:16px;background:#0f0f13;box-shadow:0 10px 30px rgba(0,0,0,.35);outline:2px solid rgba(41,163,90,.35);outline-offset:-2px}
 .reel iframe{position:absolute;left:0;top:-55px;width:100%;height:calc(100% + 260px);border:0;display:block}
 @media(max-width:560px){.reel{flex-basis:78%}.reelhead .swipe{margin-left:0}}
+
+.rmarquee{overflow:hidden;margin-top:1.4rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.rtrack{display:flex;gap:1.2rem;width:max-content;animation:rscroll 60s linear infinite}
+.rmarquee:hover .rtrack{animation-play-state:paused}
+.rtrack .review{width:340px;flex:none}
+@keyframes rscroll{to{transform:translateX(calc(-50% - .6rem))}}
+@media(max-width:560px){.rtrack .review{width:280px}.rtrack{animation-duration:45s}}
+@media(prefers-reduced-motion:reduce){.rtrack{animation:none}.rmarquee{overflow-x:auto}}

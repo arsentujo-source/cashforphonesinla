@@ -9,6 +9,14 @@ GOOGLE_URL = "https://share.google/S7azJ2mzqyx8BslBH"
 RATING = "5.0"          # e.g. "5.0"
 REVIEW_COUNT = "54"    # e.g. "12"
 REVIEWS = [          # (name, text, when) copied from Google
+  ("Nick Foltz", "Great dude, very responsive and respectful hooked me up every time, extremely fair with price when I did business with him would recommend to anyone.", ""),
+  ("Lisa Del Haro", "Amazing service. Quick and easy. Super polite and has a smile that will make your day!! Thank you guys so much for helping me sell my phone 😁", ""),
+  ("Julien Usami", "Very professional and they bought my phone so quick and they give you cash or they Zelle you! I would sell my stuff again to them", ""),
+  ("Brandon Nowakowski", "10/10 experience. Fast response and met me with a good offer. Very communicative as well. Will go again when I have more stuff", ""),
+  ("Roman Romaldo", "If ur looking to sell hit them up they respond quick and get it done easily great service and price 100% recommend", ""),
+  ("Litzy", "I had a really good experience here. They were very helpful, honest, and made the whole process simple and stress-free. I would definitely come back again and recommend them to others!", ""),
+  ("Kamillia Atkins", "So generous and very professional, I had to sell my new phone because my screen cracked and I just decided to get cheaper phone and sell my new one", ""),
+  ("Jessy Arandas", "Always a pleasure working with Arsen. Selling and buying phones are always smooth and simple. I never experienced a bad sale with my guy Arsen. Good business", ""),
 ]
 FORM = "https://api.web3forms.com/submit"
 ACCESS_KEY = "68bb60e7-7fbe-4b50-b588-2bf3da87cb55"
@@ -150,9 +158,9 @@ def reviews_html():
         badge = f'''<div class="rbadges"><a class="badge" href="{GOOGLE_URL}" target="_blank" rel="noopener" style="text-decoration:none">{G_SVG}<div><b>{RATING}</b> <span class="st">★★★★★</span><span class="sm">{cnt}</span></div></a></div>'''
     cards = ""
     if REVIEWS:
-        cards = '<div class="reviews">' + "".join(
+        cards = '<div class="rmarquee"><div class="rtrack">' + "".join(
             f'''<div class="review"><span class="st">★★★★★</span><q>{t}</q><div><b>{n}</b><small>Google review{(" · " + w) if w else ""}</small></div></div>'''
-            for n, t, w in REVIEWS) + "</div>"
+            for n, t, w in REVIEWS + REVIEWS) + "</div></div>"
     cta = f'''<div class="reviewcta"{' style="margin-top:1.4rem"' if REVIEWS else ""}>
       <div><div class="st" aria-hidden="true">★★★★★</div><h3 style="margin-top:.3rem">Sold your phone with us?</h3><p>We'd love to hear how it went. Your review helps other people in LA sell their phones safely.</p></div>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn btn-red" href="{GOOGLE_URL}" target="_blank" rel="noopener">Leave a Google Review</a><a class="btn btn-navy" href="{GOOGLE_URL}" target="_blank" rel="noopener">See All Reviews</a></div>
