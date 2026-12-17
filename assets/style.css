@@ -264,11 +264,10 @@ code,.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:va
 
 .reels{background:#1d1d23;color:var(--white);padding-block:2.5rem 3rem}
 .reelhead{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
-.reelhead h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin:0}
+.reelhead h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin:0;color:var(--white)}
 .reelhead .kicker{width:100%;margin:0}
 .reelhead .swipe{margin-left:auto;color:#b9bcc4;font-size:.95rem}
 .reelrow{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.8rem;-webkit-overflow-scrolling:touch}
-.reel{flex:0 0 328px;scroll-snap-align:start;min-height:420px}
-.reel .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:328px!important;border-radius:14px!important}
-.reel blockquote a{display:block;padding:2rem 1rem;color:var(--white)}
-@media(max-width:560px){.reel{flex-basis:82%}.reelhead .swipe{margin-left:0}}
+.reel{flex:0 0 280px;scroll-snap-align:start;position:relative;aspect-ratio:280/346;overflow:hidden;border-radius:16px;background:#0f0f13;box-shadow:0 10px 30px rgba(0,0,0,.35);outline:2px solid rgba(41,163,90,.35);outline-offset:-2px}
+.reel iframe{position:absolute;left:0;top:-55px;width:100%;height:calc(100% + 260px);border:0;display:block}
+@media(max-width:560px){.reel{flex-basis:78%}.reelhead .swipe{margin-left:0}}
