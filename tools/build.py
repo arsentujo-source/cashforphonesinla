@@ -32,6 +32,9 @@ CUR = ' aria-current="page"'
 NAV = [("/", "Home"), ("/submit/", "Submit Device"), ("/#how", "How It Works"), ("/#mail", "Mail-In"),
        ("/#faq", "FAQ"), ("/contact/", "Contact")]
 
+import hashlib as _h
+CSSV=_h.md5(open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)),"..","assets","style.css"),"rb").read()).hexdigest()[:8]
+
 def head(title, desc, path, extra=""):
     return f'''<!doctype html>
 <html lang="en">
@@ -52,7 +55,7 @@ def head(title, desc, path, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={CSSV}">
 {extra}</head>
 <body>
 '''
