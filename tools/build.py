@@ -26,6 +26,7 @@ FAVICON = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' vie
 
 LD = {
   "@context": "https://schema.org", "@type": "LocalBusiness",
+  "logo": SITE + "/favicon-512.png", "image": SITE + "/favicon-512.png",
   "name": "Cash for Phones in LA", "url": SITE + "/",
   "telephone": "+1-818-381-6996", "email": EMAIL,
   "description": "We buy used iPhone 14 and newer and Samsung Galaxy S25, Z Fold6, Z Flip6 and newer, Google Pixel 10 and newer, iPads and M5 MacBooks for cash in Los Angeles. Offers within 24 hours. Meet at a safe public spot in LA or mail your phone in.",
@@ -59,7 +60,10 @@ def head(title, desc, path, extra=""):
 <meta property="og:url" content="{SITE}{path}">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#17171c">
-<link rel="icon" href="{FAVICON}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap">
