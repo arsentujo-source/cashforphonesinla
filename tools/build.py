@@ -35,6 +35,22 @@ NAV = [("/", "Home"), ("/submit/", "Submit Device"), ("/#how", "How It Works"), 
 import hashlib as _h
 CSSV=_h.md5(open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)),"..","assets","style.css"),"rb").read()).hexdigest()[:8]
 
+REEL_JS = """<script>
+(function(){
+  var row=document.querySelector('.reelrow'); if(!row||row.children.length<3) return;
+  function step(){var a=row.children[0],b=row.children[1];return b.offsetLeft-a.offsetLeft;}
+  function keep(ref,mv){var off=ref.offsetLeft-row.scrollLeft;row.style.scrollSnapType='none';mv();row.scrollLeft=ref.offsetLeft-off;row.style.scrollSnapType='';}
+  function fix(){
+    var st=step(), max=row.scrollWidth-row.clientWidth, i=Math.round(row.scrollLeft/st), ref=row.children[Math.min(i,row.children.length-1)];
+    if(row.scrollLeft>=max-st*0.5){keep(ref,function(){row.appendChild(row.firstElementChild);});}
+    else if(row.scrollLeft<st*0.5){keep(ref,function(){row.insertBefore(row.lastElementChild,row.firstElementChild);});}
+  }
+  row.insertBefore(row.lastElementChild,row.firstElementChild);
+  row.style.scrollSnapType='none'; row.scrollLeft=step(); row.style.scrollSnapType='';
+  var t; row.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(fix,150);},{passive:true});
+})();
+</script>"""
+
 def head(title, desc, path, extra=""):
     return f'''<!doctype html>
 <html lang="en">
@@ -238,6 +254,7 @@ home = head("Sell Your Phone, iPad or MacBook for Cash in Los Angeles | Cash for
     <div class="reelrow"><div class="reel"><iframe src="https://www.instagram.com/p/Dgx-6VbqjB8/embed/" title="Cash for Phones in LA video" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media"></iframe></div><div class="reel"><iframe src="https://www.instagram.com/p/Dg0l1ydq9kP/embed/" title="Cash for Phones in LA video" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media"></iframe></div><div class="reel"><iframe src="https://www.instagram.com/p/DhCI9gYqneZ/embed/" title="Cash for Phones in LA video" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media"></iframe></div><div class="reel"><iframe src="https://www.instagram.com/p/Dgv6rhjK4bd/embed/" title="Cash for Phones in LA video" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media"></iframe></div><div class="reel"><iframe src="https://www.instagram.com/p/Dgti-ZhKYY0/embed/" title="Cash for Phones in LA video" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media"></iframe></div><div class="reel"><iframe src="https://www.instagram.com/p/Dg-1kxHvArC/embed/" title="Cash for Phones in LA video" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media"></iframe></div></div>
   </div>
 </section>
+{REEL_JS}
 
 <div class="stats">
   <div class="wrap">
