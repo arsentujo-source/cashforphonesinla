@@ -279,3 +279,5 @@ code,.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:va
 @keyframes rscroll{to{transform:translateX(calc(-50% - .6rem))}}
 @media(max-width:560px){.rtrack .review{width:280px}.rtrack{animation-duration:45s}}
 @media(prefers-reduced-motion:reduce){.rtrack{animation:none}.rmarquee{overflow-x:auto}}
+.logo .logoimg{height:56px;width:auto;flex:none}
+@media(max-width:560px){.logo .logoimg{height:46px}}

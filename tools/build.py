@@ -58,10 +58,10 @@ def head(title, desc, path, extra=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}{path}">
+<meta property="og:image" content="{SITE}/favicon-512.png">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#17171c">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,7 +83,7 @@ def header(active):
 </div>
 <header>
   <div class="wrap">
-    <a class="logo" href="/"><span class="mark">$</span><span><strong>Cash for Phones LA</strong><small>Phone buyback · Los Angeles</small></span></a>
+    <a class="logo" href="/"><img class="logoimg" src="/assets/logo.webp" alt="Cash for Phones in LA logo" width="111" height="112"><span><strong>Cash for Phones LA</strong><small>Phone buyback · Los Angeles</small></span></a>
     <nav class="main" aria-label="Main">
       {links}
     </nav>
