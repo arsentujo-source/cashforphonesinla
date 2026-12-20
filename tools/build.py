@@ -7,7 +7,7 @@ EMAIL = "sales@cashforphonesinla.com"
 GOOGLE_URL = "https://share.google/S7azJ2mzqyx8BslBH"
 # Google reviews shown on the home page. RATING / REVIEW_COUNT come from the Google profile.
 RATING = "5.0"          # e.g. "5.0"
-REVIEW_COUNT = "54"    # e.g. "12"
+REVIEW_COUNT = "57"    # e.g. "12"
 REVIEWS = [          # (name, text, when) copied from Google
   ("Nick Foltz", "Great dude, very responsive and respectful hooked me up every time, extremely fair with price when I did business with him would recommend to anyone.", ""),
   ("Lisa Del Haro", "Amazing service. Quick and easy. Super polite and has a smile that will make your day!! Thank you guys so much for helping me sell my phone 😁", ""),
